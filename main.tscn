@@ -1,0 +1,91 @@
+[gd_scene load_steps=3 format=3 uid="uid://c6csyrctxdnsl"]
+
+[ext_resource type="Script" uid="uid://dgdhgjesit704" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://b1kn15laqfgd8" path="res://folder_selector.tscn" id="2_h2yge"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0xm2m")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(0, 350)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "Génération de visage"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FolderSelector" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" instance=ExtResource("2_h2yge")]
+layout_mode = 2
+size_flags_vertical = 3
+title = "Fonds :"
+
+[node name="FolderSelector2" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" instance=ExtResource("2_h2yge")]
+layout_mode = 2
+size_flags_vertical = 3
+title = "Visages :"
+
+[node name="FolderSelector3" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" instance=ExtResource("2_h2yge")]
+layout_mode = 2
+size_flags_vertical = 3
+title = "Chapeaux :"
+
+[node name="FolderSelector4" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" instance=ExtResource("2_h2yge")]
+layout_mode = 2
+size_flags_vertical = 3
+title = "Lunette :"
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="FolderSelector5" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer" instance=ExtResource("2_h2yge")]
+layout_mode = 2
+title = "Resultats :"
+
+[node name="Button" type="Button" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+text = "Générer"
+
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
