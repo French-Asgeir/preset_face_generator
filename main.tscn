@@ -50,25 +50,29 @@ layout_mode = 2
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="FolderSelector" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" instance=ExtResource("2_h2yge")]
+[node name="BackgroundSelector" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" instance=ExtResource("2_h2yge")]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 title = "Fonds :"
 
-[node name="FolderSelector2" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" instance=ExtResource("2_h2yge")]
+[node name="FacesSelector" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" instance=ExtResource("2_h2yge")]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 title = "Visages :"
 
-[node name="FolderSelector3" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" instance=ExtResource("2_h2yge")]
+[node name="HatsSelector" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" instance=ExtResource("2_h2yge")]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 title = "Chapeaux :"
 
-[node name="FolderSelector4" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" instance=ExtResource("2_h2yge")]
+[node name="GlassesSelector" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" instance=ExtResource("2_h2yge")]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-title = "Lunette :"
+title = "Lunettes :"
 
 [node name="HSeparator" type="HSeparator" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
