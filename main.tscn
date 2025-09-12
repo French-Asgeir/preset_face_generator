@@ -1,7 +1,14 @@
-[gd_scene load_steps=3 format=3 uid="uid://c6csyrctxdnsl"]
+[gd_scene load_steps=6 format=3 uid="uid://c6csyrctxdnsl"]
 
 [ext_resource type="Script" uid="uid://dgdhgjesit704" path="res://main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://b1kn15laqfgd8" path="res://folder_selector.tscn" id="2_h2yge"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_0xm2m"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_h2yge"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_0xm2m"]
+viewport_path = NodePath("PanelContainer/HBoxContainer/Control/SubViewport")
 
 [node name="Main" type="Control"]
 layout_mode = 3
@@ -43,7 +50,7 @@ text = "Génération de visage"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HSeparator2" type="HSeparator" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer"]
+[node name="HSeparatorTop" type="HSeparator" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer"]
@@ -54,34 +61,36 @@ size_flags_vertical = 3
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-title = "Fonds :"
+title = "Fonds* :"
 
 [node name="FacesSelector" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" instance=ExtResource("2_h2yge")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-title = "Visages :"
-
-[node name="HatsSelector" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" instance=ExtResource("2_h2yge")]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 3
-title = "Chapeaux :"
+title = "Visages* :"
 
 [node name="GlassesSelector" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" instance=ExtResource("2_h2yge")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-title = "Lunettes :"
+title = "Lunettes* :"
 
-[node name="HSeparator" type="HSeparator" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer"]
+[node name="HatsSelector" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" instance=ExtResource("2_h2yge")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+title = "Chapeaux* :"
+
+[node name="HSeparatorBottom" type="HSeparator" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 
-[node name="FolderSelector5" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer" instance=ExtResource("2_h2yge")]
+[node name="ResultSelector" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer" instance=ExtResource("2_h2yge")]
+unique_name_in_owner = true
 layout_mode = 2
-title = "Resultats :"
+title = "Resultats* :"
 
-[node name="Button" type="Button" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer"]
+[node name="GenerateButton" type="Button" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
@@ -90,6 +99,67 @@ text = "Générer"
 [node name="VSeparator" type="VSeparator" parent="PanelContainer/HBoxContainer"]
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/HBoxContainer"]
+[node name="Control" type="Control" parent="PanelContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
+
+[node name="SubViewport" type="SubViewport" parent="PanelContainer/HBoxContainer/Control"]
+unique_name_in_owner = true
+handle_input_locally = false
+size = Vector2i(1748, 2480)
+
+[node name="BackgroundRect" type="TextureRect" parent="PanelContainer/HBoxContainer/Control/SubViewport"]
+unique_name_in_owner = true
+visibility_layer = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+texture = SubResource("PlaceholderTexture2D_0xm2m")
+
+[node name="FaceRect" type="TextureRect" parent="PanelContainer/HBoxContainer/Control/SubViewport"]
+unique_name_in_owner = true
+visibility_layer = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+texture = SubResource("PlaceholderTexture2D_h2yge")
+
+[node name="GlassRect" type="TextureRect" parent="PanelContainer/HBoxContainer/Control/SubViewport"]
+unique_name_in_owner = true
+visibility_layer = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+texture = SubResource("PlaceholderTexture2D_0xm2m")
+
+[node name="HatRect" type="TextureRect" parent="PanelContainer/HBoxContainer/Control/SubViewport"]
+unique_name_in_owner = true
+visibility_layer = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+texture = SubResource("PlaceholderTexture2D_0xm2m")
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/HBoxContainer/Control"]
+visibility_layer = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("ViewportTexture_0xm2m")
+expand_mode = 4
+stretch_mode = 5
